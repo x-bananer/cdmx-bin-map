@@ -19,6 +19,8 @@ Anyone can browse the map. Users must sign in to add locations, suggest changes 
 | FR-03 | Allow users to sign out. |
 | FR-04 | Allow guests to browse the map, search for bins and use filters. |
 | FR-05 | Restrict contributions to signed-in users. |
+| FR-27 | Assign the User role to every new account. |
+| FR-28 | Allow an authorised operator to grant the Admin role to an existing account through a server-side CLI command. |
 
 ### 2.2. Map and Geolocation
 
@@ -30,46 +32,59 @@ Anyone can browse the map. Users must sign in to add locations, suggest changes 
 | FR-09 | Allow users to browse the map without sharing their location. |
 | FR-10 | Display a walking route to the selected bin on the map. |
 | FR-11 | Show the walking distance and estimated walking time. |
-| FR-11 | Find the nearest bin matching the selected filters. |
+| FR-12 | Find the nearest bin matching the selected filters. |
 
 ### 2.3. Location Details
 
 | ID | Requirement |
 |---|---|
-| FR-12 | When a user selects a bin on the map, show its location type, accepted waste types and access conditions. For indoor bins, also show opening hours and whether the location is currently open. |
+| FR-13 | When a user selects a bin on the map, show its location type, accepted waste types and access conditions. For indoor bins, also show opening hours and whether the location is currently open. |
 
 ### 2.4. Filters
 
 | ID | Requirement |
 |---|---|
-| FR-15 | Filter bins by location type, waste type, access conditions and availability. |
-| FR-16 | Allow users to combine and reset filters. |
+| FR-14 | Filter bins by location type, waste type, access conditions and availability. |
+| FR-15 | Allow users to combine and reset filters. |
 
 ### 2.5. Community Contributions
 
 | ID | Requirement |
 |---|---|
-| FR-17 | Allow signed-in users to add a bin by selecting its location on the map. |
-| FR-18 | Allow users to specify the location type, waste type, access conditions and opening hours for indoor locations. |
-| FR-19 | Allow users to suggest changes to existing locations. |
-| FR-20 | Allow users to report missing, damaged or overflowing bins. |
-| FR-21 | Check for duplicate locations before adding a new bin. |
-| FR-22 | Record the author, date and time of each contribution. |
+| FR-16 | Allow signed-in users to add a bin by selecting its location on the map. |
+| FR-17 | Allow users to specify the location type, waste type, access conditions and opening hours for indoor locations. |
+| FR-18 | Allow users to suggest changes to existing locations. |
+| FR-19 | Allow users to report missing, damaged or overflowing bins. |
+| FR-20 | Check for duplicate locations before adding a new bin. |
+| FR-21 | Record the author, date and time of each contribution. |
 
 ### 2.6. Data Management
 
 | ID | Requirement |
 |---|---|
-| FR-23 | Import trash bin locations from OpenStreetMap. |
-| FR-24 | Periodically update imported data while preserving user contributions. |
-| FR-25 | Record the source and last update date of each location. |
+| FR-22 | Import trash bin locations from OpenStreetMap. |
+| FR-23 | Periodically update imported data while preserving user contributions. |
+| FR-24 | Record the source and last update date of each location. |
 
 ### 2.7. Languages
 
 | ID | Requirement |
 |---|---|
-| FR-26 | Allow users to switch between Spanish and English. |
-| FR-27 | Remember the selected language. |
+| FR-25 | Allow users to switch between Spanish and English. |
+| FR-26 | Remember the selected language. |
+
+### 2.8. Moderation
+
+| ID | Requirement |
+|---|---|
+| FR-29 | Submit all new locations, suggested changes and reports for manual review. |
+| FR-30 | Assign Pending status to every new submission. |
+| FR-31 | Allow administrators to view pending submissions, their authors and submission dates. |
+| FR-32 | Allow administrators to approve or reject submissions. |
+| FR-33 | Update the submission status to Approved or Rejected after review. |
+| FR-34 | Apply changes to the public map only after approval. |
+| FR-35 | Hide missing bins and mark damaged or overflowing bins as temporarily unavailable after approval. |
+| FR-36 | Restrict moderation features to administrators. |
 
 ## 3. Non-Functional Requirements
 
@@ -118,7 +133,22 @@ Each user account must contain the following information.
 | Google ID | Unique identifier provided by Google | Yes |
 | Name | User's display name from Google | No |
 | Email | Email address associated with the Google account | Yes |
+| Role | User or Admin | Yes |
 | Created at | Date and time of account creation | Yes |
+
+### 4.3. Submissions
+
+Each submission must contain the following information.
+
+| Field | Description | Required |
+|---|---|---|
+| Submission ID | Unique identifier | Yes |
+| Type | New location, suggested change or report | Yes |
+| Author ID | User who submitted the information | Yes |
+| Status | Pending, Approved or Rejected | Yes |
+| Created at | Date and time of submission | Yes |
+| Reviewed by | Administrator who reviewed the submission | After review |
+| Reviewed at | Date and time of review | After review |
 
 ## 5. Out of Scope
 
@@ -128,6 +158,7 @@ The following features may be considered for future releases.
 - Additional sign-in providers.
 - Public user profiles.
 - Business accounts.
+- Community-based moderation.
 - Location verification.
 - Photos and descriptions.
 - Comments and discussions.
