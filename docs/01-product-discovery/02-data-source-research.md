@@ -13,6 +13,7 @@ Each location should contain the following information.
 | Latitude | Geographic latitude | Yes |
 | Longitude | Geographic longitude | Yes |
 | Location type | Public bin, café, restaurant, shop or other | Yes |
+| Waste type | General waste, dog waste or recycling | Yes |
 | Access | Public, customers only or unknown | Yes |
 | Data source | OpenStreetMap or user contribution | Yes |
 | Last verified | Date of the latest location confirmation | No |
@@ -46,7 +47,7 @@ The [Mexico City Open Data Portal](https://datos.cdmx.gob.mx/) and the [2022 Sol
 
 ### 2.3. User Contributions
 
-Users can add new bins, specify access conditions and provide opening hours for indoor locations.
+Users can add new bins, specify the type of waste a bin accepts, specify access conditions and provide opening hours for indoor locations.
 
 ### 2.4. Local Businesses
 
