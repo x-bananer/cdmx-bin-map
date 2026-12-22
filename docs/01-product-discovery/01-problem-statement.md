@@ -63,9 +63,9 @@ In July 2026, Mexico City's Secretary of Public Works, Raúl Basulto, [acknowled
 
 ## 7. Sources
 
-1. [Mexico City Ministry of Tourism — Government Report 2025, Table 10, p. 119](https://www.turismo.cdmx.gob.mx/storage/app/media/info_25/comparecencia/Glosa%20Primer%20informe%202025%20S%20Turismo_Final.pdf#page=119)
-2. [Mexico City Ministry of the Environment — Solid Waste Inventory 2022, p. 89](https://www.sedema.cdmx.gob.mx/storage/app/media/DGCPCA/residuos/IRS_2022_Completo.pdf#page=89)
-3. [Excélsior — Desaparece 80% de los botes de basura en corredores de la CDMX, July 12, 2026](https://www.excelsior.com.mx/ciudad-de-mexico/desaparece-80-botes-basura-corredores-cdmx)
-4. [OpenStreetMap — Public Waste Basket Documentation](https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dwaste_basket)
-5. [Trash Maps — Public Trash and Recycling Bin Finder](https://trashmaps.info/about)
-6. [Mexico City Ministry of the Environment — Press Summary, July 24, 2026](https://www.proyectos.sedema.cdmx.gob.mx/datos/sintesis-de-prensa-fecha/2026-07-24)
+1. [Mexico City Ministry of Tourism – Government Report 2025, Table 10, p. 119](https://www.turismo.cdmx.gob.mx/storage/app/media/info_25/comparecencia/Glosa%20Primer%20informe%202025%20S%20Turismo_Final.pdf#page=119)
+2. [Mexico City Ministry of the Environment – Solid Waste Inventory 2022, p. 89](https://www.sedema.cdmx.gob.mx/storage/app/media/DGCPCA/residuos/IRS_2022_Completo.pdf#page=89)
+3. [Excélsior – Desaparece 80% de los botes de basura en corredores de la CDMX, July 12, 2026](https://www.excelsior.com.mx/ciudad-de-mexico/desaparece-80-botes-basura-corredores-cdmx)
+4. [OpenStreetMap – Public Waste Basket Documentation](https://wiki.openstreetmap.org/wiki/Tag:amenity%3Dwaste_basket)
+5. [Trash Maps – Public Trash and Recycling Bin Finder](https://trashmaps.info/about)
+6. [Mexico City Ministry of the Environment – Press Summary, July 24, 2026](https://www.proyectos.sedema.cdmx.gob.mx/datos/sintesis-de-prensa-fecha/2026-07-24)
