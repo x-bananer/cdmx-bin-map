@@ -42,7 +42,8 @@ The database contains three tables.
 | bins | Trash bin locations and details |
 | submissions | New locations, suggested changes, reports and moderation decisions |
 
-User contributions are published only after administrator approval.
+User contributions are published only after administrator approval. Each submission is linked to its author and, after review, to the administrator who processed it.
+
 
 See [Product Requirements](./03-product-requirements.md) for field definitions.
 
