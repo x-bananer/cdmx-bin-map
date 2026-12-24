@@ -42,8 +42,7 @@ The database contains three tables.
 | bins | Trash bin locations and details |
 | submissions | New locations, suggested changes, reports and moderation decisions |
 
-User contributions are published only after administrator approval. Each submission is linked to its author and, after review, to the administrator who processed it.
-
+User contributions are published only after administrator approval. Administrator bin changes are written directly. Each submission is linked to its author and, after review, to the administrator who processed it.
 
 See [Product Requirements](./03-product-requirements.md) for field definitions.
 
@@ -57,13 +56,17 @@ The backend provides the following REST API endpoints.
 | GET | /auth/google/callback | Complete Google sign-in | Public |
 | POST | /auth/logout | Sign out | User |
 | GET | /auth/user | Get current user details | User |
-| GET | /bins | Get bins, apply filters or find the nearest bin by walking distance | Public |
-| GET | /bins/{id} | Get bin details | Public |
-| GET | /routes | Get walking directions | Public |
+| GET | /bins | Get Available and Unavailable bins, apply filters or find the nearest currently accessible Available bin by walking distance. Never return Hidden bins. | Public |
+| GET | /bins/{id} | Get public bin details, including status and unavailability reason. Do not expose Hidden bins. | Public |
+| GET | /routes | Get walking directions only if the selected bin is Available and currently accessible | Public |
 | POST | /submissions | Submit a location, correction or report | User |
-| GET | /admin/submissions | Get pending submissions | Admin |
+| GET | /admin/submissions | Get submissions of all statuses with location or author search, status and type filters, and pagination | Admin |
 | GET | /admin/submissions/{id} | Get submission details | Admin |
 | PATCH | /admin/submissions/{id} | Approve or reject a submission | Admin |
+| GET | /admin/bins | Get all bins, including Hidden bins, with search, filters and pagination | Admin |
+| GET | /admin/bins/{id} | Get bin details, including availability and source | Admin |
+| POST | /admin/bins | Create a bin directly | Admin |
+| PATCH | /admin/bins/{id} | Update bin details or availability directly | Admin |
 
 Access levels:
 - Public – available to everyone.
