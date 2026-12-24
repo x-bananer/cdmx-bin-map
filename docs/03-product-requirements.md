@@ -26,7 +26,7 @@ Anyone can browse the map. Users must sign in to add locations, suggest changes 
 
 | ID | Requirement |
 |---|---|
-| FR-06 | Display Available and Unavailable bins on the interactive map; exclude Hidden bins from the public map. |
+| FR-06 | Display Available and Unavailable bins on the interactive map. Exclude Hidden bins from the public map. |
 | FR-07 | Allow users to zoom and move around the map. |
 | FR-08 | Show the user's current location on the map with their permission. |
 | FR-09 | Allow users to browse the map without sharing their location. |
@@ -44,7 +44,7 @@ Anyone can browse the map. Users must sign in to add locations, suggest changes 
 
 | ID | Requirement |
 |---|---|
-| FR-14 | Filter bins by location type, waste type and access conditions. The Available now filter shows only Available bins that are currently accessible, including opening hours for indoor locations. With the filter off, show both Available and Unavailable bins; never show Hidden bins publicly. |
+| FR-14 | Filter bins by location type, waste type and access conditions. The Available now filter shows only Available bins that are currently accessible, including opening hours for indoor locations. With the filter off, show both Available and Unavailable bins. Never show Hidden bins publicly. |
 | FR-15 | Allow users to combine and reset filters. |
 
 ### 2.5. Community Contributions
@@ -127,7 +127,7 @@ Each bin must have a unique identifier and the following attributes.
 |---|---|---|
 | Latitude | Geographic latitude | Yes |
 | Longitude | Geographic longitude | Yes |
-| Address | Display label taken from available source address data or entered when a location is added or edited; use coordinates when no address is available | No |
+| Address | Display label taken from available source address data or entered when a location is added or edited. Use coordinates when no address is available. | No |
 | Location type | Public bin, café, restaurant, shop or other | Yes |
 | Waste type | One or more of general waste, dog waste and recycling | Yes |
 | Access | Public, customers only or unknown | Yes |
