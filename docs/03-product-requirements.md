@@ -26,25 +26,25 @@ Anyone can browse the map. Users must sign in to add locations, suggest changes 
 
 | ID | Requirement |
 |---|---|
-| FR-06 | Display trash bins on an interactive map. |
+| FR-06 | Display Available and Unavailable bins on the interactive map; exclude Hidden bins from the public map. |
 | FR-07 | Allow users to zoom and move around the map. |
 | FR-08 | Show the user's current location on the map with their permission. |
 | FR-09 | Allow users to browse the map without sharing their location. |
-| FR-10 | Display a walking route to the selected bin on the map. |
+| FR-10 | Display a walking route to a selected bin only when it is Available and currently accessible. Recheck availability before requesting the route. |
 | FR-11 | Show the walking distance and estimated walking time. |
-| FR-12 | Find the nearest bin matching the selected filters. |
+| FR-12 | Find the nearest currently accessible Available bin matching the selected filters by walking distance. |
 
 ### 2.3. Location Details
 
 | ID | Requirement |
 |---|---|
-| FR-13 | When a user selects a bin on the map, show its location type, accepted waste types and access conditions. For indoor bins, also show opening hours and whether the location is currently open. |
+| FR-13 | When a user selects a bin on the map, show its location type, accepted waste types, access conditions and availability status. Show the reason for Unavailable bins when one is recorded. For indoor bins, also show opening hours and whether the location is currently open. |
 
 ### 2.4. Filters
 
 | ID | Requirement |
 |---|---|
-| FR-14 | Filter bins by location type, waste type, access conditions and availability. |
+| FR-14 | Filter bins by location type, waste type and access conditions. The Available now filter shows only Available bins that are currently accessible, including opening hours for indoor locations. With the filter off, show both Available and Unavailable bins; never show Hidden bins publicly. |
 | FR-15 | Allow users to combine and reset filters. |
 
 ### 2.5. Community Contributions
@@ -63,7 +63,7 @@ Anyone can browse the map. Users must sign in to add locations, suggest changes 
 | ID | Requirement |
 |---|---|
 | FR-22 | Import trash bin locations from OpenStreetMap. |
-| FR-23 | Periodically update imported data while preserving user contributions. |
+| FR-23 | Periodically update imported OpenStreetMap data without overwriting approved user changes or administrator changes, including availability and manually added bins. |
 | FR-24 | Record the source and last update date of each location. |
 
 ### 2.7. Languages
@@ -73,18 +73,32 @@ Anyone can browse the map. Users must sign in to add locations, suggest changes 
 | FR-25 | Allow users to switch between Spanish and English. |
 | FR-26 | Remember the selected language. |
 
-### 2.8. Moderation
+### 2.8. Submissions Moderation
 
 | ID | Requirement |
 |---|---|
-| FR-29 | Submit all new locations, suggested changes and reports for manual review. |
+| FR-29 | Submit all user-created new locations, suggested changes and reports for manual review. Administrator bin changes do not require moderation. |
 | FR-30 | Assign Pending status to every new submission. |
-| FR-31 | Allow administrators to view pending submissions, their authors and submission dates. |
+| FR-31 | Allow administrators to view Pending, Approved and Rejected submissions, their authors and submission dates. |
 | FR-32 | Allow administrators to approve or reject submissions. |
 | FR-33 | Update the submission status to Approved or Rejected after review. |
-| FR-34 | Apply changes to the public map only after approval. |
-| FR-35 | Hide missing bins and mark damaged or overflowing bins as temporarily unavailable after approval. |
-| FR-36 | Restrict moderation features to administrators. |
+| FR-34 | Publish user-submitted new locations and suggested changes only after approval. |
+| FR-35 | Hide missing bins, mark damaged bins as unavailable until manually restored, and mark overflowing bins as unavailable for 24 hours after report approval. |
+| FR-36 | Restrict all administrative functions to administrators. |
+| FR-37 | Allow administrators to search submissions by location or author and filter them by status and type. |
+| FR-38 | Allow administrators to open and review previously Approved or Rejected submissions. |
+
+### 2.9. Bin Management
+
+| ID | Requirement |
+|---|---|
+| FR-39 | Allow administrators to view all bins, including Unavailable and Hidden bins. |
+| FR-40 | Allow administrators to search and filter bins by location, status and bin attributes. |
+| FR-41 | Allow administrators to view a bin's details, including availability and source. |
+| FR-42 | Allow administrators to add a bin directly without moderation. |
+| FR-43 | Allow administrators to edit bin details directly without moderation. |
+| FR-45 | Allow administrators to manually change bin availability. |
+| FR-46 | Paginate the administrative submissions and bins tables. |
 
 ## 3. Non-Functional Requirements
 
@@ -113,12 +127,16 @@ Each bin must have a unique identifier and the following attributes.
 |---|---|---|
 | Latitude | Geographic latitude | Yes |
 | Longitude | Geographic longitude | Yes |
+| Address | Display label taken from available source address data or entered when a location is added or edited; use coordinates when no address is available | No |
 | Location type | Public bin, café, restaurant, shop or other | Yes |
-| Waste type | General waste, dog waste or recycling | Yes |
+| Waste type | One or more of general waste, dog waste and recycling | Yes |
 | Access | Public, customers only or unknown | Yes |
-| Data source | OpenStreetMap or user contribution | Yes |
+| Status | Available, Unavailable or Hidden | Yes |
+| Unavailability reason | Overflowing, Damaged or Missing | When applicable |
+| Unavailable until | Date and time | Overflowing only |
+| Data source | OpenStreetMap, user contribution or administrator | Yes |
 | Opening hours | Hours when the bin is accessible | Indoor locations only |
-| Author ID | User who added the bin | User contributions only |
+| Author ID | User or administrator who added the bin | User contributions and administrator additions |
 | Last updated | Date of the latest change | Yes |
 
 See [Data Source Research](./01-product-discovery/02-data-source-research.md) for details about data collection.
@@ -145,6 +163,9 @@ Each submission must contain the following information.
 | Submission ID | Unique identifier | Yes |
 | Type | New location, suggested change or report | Yes |
 | Author ID | User who submitted the information | Yes |
+| Bin ID | Existing bin referenced by a suggested change or report | Suggested changes and reports only |
+| Proposed bin data | Location and bin attributes to create or change | New locations and suggested changes only |
+| Report reason | Missing, Damaged or Overflowing | Reports only |
 | Status | Pending, Approved or Rejected | Yes |
 | Created at | Date and time of submission | Yes |
 | Reviewed by | Administrator who reviewed the submission | After review |
