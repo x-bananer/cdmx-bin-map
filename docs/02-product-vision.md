@@ -18,9 +18,9 @@ The application is designed for people who need to throw away everyday waste whi
 
 The application shows public trash bins, dog waste bins and bins inside cafés, restaurants and shops on one map.
 
-Users can see where the nearest bin is, what type of waste it accepts, whether they can use it and when someone last confirmed it was there.
+Users can see where the nearest available bin is, what type of waste it accepts and whether they can use it now.
 
-Both users and local businesses can add missing bins and keep information up to date.
+Signed-in users can suggest missing bins and corrections. Administrators review those submissions and manage bin details and availability directly.
 
 ## 4. Key Features and Functionality
 
@@ -29,12 +29,14 @@ The application will help people find nearby bins and share information about th
 | Feature | Description |
 |---|---|
 | Interactive map | Show nearby bins and the user's current location |
-| Location details | Show where each bin is, who can use it, what type of waste it accepts and when |
-| Filters | Find bins by location type, waste type and availability |
-| Community contributions | Add new bins and edit existing information |
-| Verification | Confirm that a bin is still there or report it missing |
+| Location details | Show where each bin is, who can use it, what type of waste it accepts and whether it is available |
+| Filters | Find bins by location type, waste type and current availability |
+| Community contributions | Submit new bins, corrections and problem reports for review |
+| Moderation | Review user submissions before publishing their changes |
+| Bin management | Let administrators add and edit bins and manage their availability |
 | Languages | Support Spanish and English |
-| Offline access | View downloaded maps without an internet connection |
+
+Location verification and offline maps are future possibilities outside the first release.
 
 The first release will cover the four central tourist areas listed in the [Problem Statement](./01-product-discovery/01-problem-statement.md).
 

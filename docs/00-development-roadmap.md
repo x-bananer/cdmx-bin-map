@@ -8,7 +8,7 @@
 | Product Vision | Product definition, value proposition, objectives and success metrics |
 | Requirements Engineering | Functional and non-functional requirements, user stories, MVP scope, product backlog and prioritisation |
 | Feasibility Study | Technical, economic and operational feasibility, geographic coverage and data quality assessment |
-| Prototyping | User flows, wireframes, interactive prototypes, usability evaluation and visual design |
+| Product Design | User flows, wireframes, visual design and usability evaluation |
 | Software Architecture | Technology selection, system architecture, database design and API design |
 | Project Planning | Deliverables, timeline, resources, risks and quality criteria |
 | Development & DevOps | Incremental implementation, data synchronisation, localisation, CI/CD, testing, security, containerisation and documentation |
@@ -21,27 +21,32 @@ Each sprint lasts 3–5 working days. The exact duration will be determined duri
 | Sprint | Activities |
 |---|---|
 | 1 | Product discovery, product vision, requirements, MVP scope, product backlog and feasibility study |
-| 2 | Prototyping, technology selection, software architecture, database and API design, project planning |
+| 2 | Product design, technology selection, software architecture, database and API design, project planning |
 | 3 | Development environment, CI/CD, database setup, OpenStreetMap data import and unit testing |
-| 4 | Interactive map, geolocation, nearby bin search, location details and integration testing |
-| 5 | User contributions, data verification, localisation, accessibility and E2E testing |
+| 4 | Interactive map, geolocation, nearby available-bin search, location details, availability filters and integration testing |
+| 5 | User contributions, moderation, administrative bin management, availability restoration, localisation, accessibility and E2E testing |
 | 6 | Performance and security testing, optimisation, documentation and release |
 
 ## 3. Technology Candidates
 
+The selected MVP stack is detailed in [Software Architecture](./05-software-architecture.md). Hosting remains to be determined.
+
 | Category | Technologies |
 |---|---|
-| Web | React, TypeScript |
-| Cross-platform | PWA, React Native, Expo |
-| Backend | Node.js + TypeScript / Python + FastAPI |
+| Web | React, TypeScript, Vite |
+| Cross-platform | Progressive Web App with vite-plugin-pwa |
+| Backend | Python, FastAPI, Pydantic, Psycopg 3 |
 | Database | PostgreSQL, PostGIS |
-| Mapping | Leaflet, MapLibre GL JS |
+| Mapping | Leaflet |
 | Geospatial data | OpenStreetMap |
 | Data retrieval | Overpass API |
+| Routing | OpenRouteService |
+| Authentication | Google OpenID Connect |
+| Localisation | i18next, react-i18next |
 | CI/CD | GitHub Actions |
-| Containerisation | Docker |
-| Unit testing | Vitest, Jest |
-| Integration testing | To be determined |
+| Containerisation | Docker, Docker Compose |
+| Unit testing | Vitest, React Testing Library, pytest |
+| Integration testing | Testcontainers |
 | E2E testing | Playwright |
 | Performance testing | k6 |
 | Code quality | SonarQube Cloud |
